@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Erik D. Mitchell - Fractional COO for Accenture</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .header:hover {
+            transform: translateY(-5px);
+        }
+        
+        .name {
+            font-size: 3em;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .title {
+            font-size: 1.5em;
+            color: #34495e;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #5a6c7d;
+            transition: color 0.3s ease;
+        }
+        
+        .contact-item:hover {
+            color: #667eea;
+        }
+        
+        .accenture-fit {
+            background: linear-gradient(135deg, #A100FF, #71C5E8);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            font-weight: 500;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(161, 0, 255, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(161, 0, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(161, 0, 255, 0); }
+        }
+        
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .section.active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+        
+        .section-title {
+            font-size: 1.8em;
+            font-weight: 600;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .section.active .section-title {
+            color: white;
+        }
+        
+        .icon {
+            font-size: 1.2em;
+            transition: transform 0.3s ease;
+        }
+        
+        .section.active .icon {
+            transform: scale(1.2);
+        }
+        
+        .section-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .section.active .section-content {
+            max-height: 2000px;
+        }
+        
+        .experience-item {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .job-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: inherit;
+            margin-bottom: 5px;
+        }
+        
+        .company {
+            font-size: 1.1em;
+            font-weight: 500;
+            margin-bottom: 5px;
+            opacity: 0.9;
+        }
+        
+        .duration {
+            font-size: 0.95em;
+            opacity: 0.8;
+            margin-bottom: 15px;
+        }
+        
+        .achievement {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .achievement:before {
+            content: "▶";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-size: 0.8em;
+        }
+        
+        .section.active .achievement:before {
+            color: white;
+        }
+        
+        .competencies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .competency-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            transition: transform 0.3s ease;
+        }
+        
+        .competency-item:hover {
+            transform: translateX(10px);
+        }
+        
+        .floating-cta {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #A100FF, #71C5E8);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            z-index: 1000;
+        }
+        
+        .floating-cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        @media (max-width: 768px) {
+            .name {
+                font-size: 2.2em;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+            
+            .floating-cta {
+                bottom: 20px;
+                right: 20px;
+                padding: 12px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="name">Erik D. Mitchell</h1>
+            <p class="title">Fractional COO | Transformation & Consulting Executive</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span>📍</span> Forsyth, IL
+                </div>
+                <div class="contact-item">
+                    <span>📞</span> 217-358-9786
+                </div>
+                <div class="contact-item">
+                    <span>📧</span> erik-mitchell@comcast.net
+                </div>
+                <div class="contact-item">
+                    <span>💼</span> LinkedIn
+                </div>
+            </div>
+            <div class="accenture-fit">
+                🎯 <strong>Perfect Fit for Accenture:</strong> 20+ years scaling operations, leading transformations, and building consulting practices that drive measurable business outcomes
+            </div>
+        </div>
+        
+        <div class="section active" onclick="toggleSection(this)">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="icon">🚀</span>
+                    Why Erik for Accenture COO
+                </h2>
+            </div>
+            <div class="section-content">
+                <div class="achievement">Transformed multiple organizations from traditional service models into modern consulting practices - directly applicable to Accenture's evolution</div>
+                <div class="achievement">Built and scaled partner ecosystems, aligning with Accenture's alliance-driven growth strategy</div>
+                <div class="achievement">Led global transformations across 160+ countries at ADM, demonstrating enterprise-scale operational expertise</div>
+                <div class="achievement">Founded AI practices and intelligent operations capabilities, matching Accenture's technology leadership focus</div>
+                <div class="achievement">Proven track record in change management (Prosci, ADKAR) and process optimization (IT4IT, APQC)</div>
+                <div class="achievement">Successfully repositioned companies and workforces during major business model transitions</div>
+            </div>
+        </div>
+        
+        <div class="section" onclick="toggleSection(this)">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="icon">⚡</span>
+                    Core Operational Competencies
+                </h2>
+            </div>
+            <div class="section-content">
+                <div class="competencies-grid">
+                    <div class="competency-item">
+                        <strong>Organizational Design & Change Leadership</strong><br>
+                        Prosci, ADKAR, APQC, IT4IT methodologies
+                    </div>
+                    <div class="competency-item">
+                        <strong>AI Strategy & Intelligent Operations</strong><br>
+                        Founded AI practices, go-to-market frameworks
+                    </div>
+                    <div class="competency-item">
+                        <strong>Business Process Architecture</strong><br>
+                        ERP, BPM, ServiceNow, Pega transformations
+                    </div>
+                    <div class="competency-item">
+                        <strong>Sales & Consulting Leadership</strong><br>
+                        Solution selling, service catalogs, GTM strategies
+                    </div>
+                    <div class="competency-item">
+                        <strong>Partner & Ecosystem Development</strong><br>
+                        Built partner-to-partner networks and alliances
+                    </div>
+                    <div class="competency-item">
+                        <strong>Operating Model Redesign</strong><br>
+                        Governance, SOP-driven knowledge management
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section" onclick="toggleSection(this)">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="icon">💼</span>
+                    Transformation Leadership Experience
+                </h2>
+            </div>
+            <div class="section-content">
+                <div class="experience-item">
+                    <div class="job-title">COO | CTO | Sales & Consulting Executive</div>
+                    <div class="company">Altiatek.io</div>
+                    <div class="duration">2023 – Present</div>
+                    <div class="achievement">Transformed firm from nearshore BPO into Intelligent Operations consultancy</div>
+                    <div class="achievement">Built partner-to-partner ecosystem with governance aligned to APQC standards</div>
+                    <div class="achievement">Founded AI practice with comprehensive go-to-market framework</div>
+                    <div class="achievement">Led complete rebranding and cultural transformation initiative</div>
+                </div>
+                
+                <div class="experience-item">
+                    <div class="job-title">Senior Director, Strategy & Transformation</div>
+                    <div class="company">Rulesware, LLC</div>
+                    <div class="duration">2010 – 2013 | 2019 – 2023</div>
+                    <div class="achievement">Restructured organization from staff augmentation to consulting + delivery model</div>
+                    <div class="achievement">Built LATAM office including recruiting, hiring, and training programs</div>
+                    <div class="achievement">Oversaw end-to-end delivery of large-scale Pega transformations</div>
+                    <div class="achievement">Created GTM strategies and repositioned company as strategic partner</div>
+                </div>
+                
+                <div class="experience-item">
+                    <div class="job-title">Business Process Architect & Change Leader</div>
+                    <div class="company">Archer Daniels Midland (ADM)</div>
+                    <div class="duration">2013 – 2019</div>
+                    <div class="achievement">Partnered with Accenture on global 1ADM program across 160+ countries</div>
+                    <div class="achievement">Established change management office within PMO</div>
+                    <div class="achievement">Designed ADM's first global process model using IT4IT and BPM</div>
+                    <div class="achievement">Delivered technology modernization eliminating $1M+ in legacy costs</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section" onclick="toggleSection(this)">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="icon">🎓</span>
+                    Education & Certifications
+                </h2>
+            </div>
+            <div class="section-content">
+                <div class="achievement">Eastern Illinois University – Industrial Technology (Major) / Business Administration (Minor)</div>
+                <div class="achievement">Lakeland Community College – Associate of Science, Business Administration</div>
+                <div class="achievement">Certified in Prosci Change Management (ADKAR methodology)</div>
+                <div class="achievement">APQC Process Classification Framework expertise</div>
+                <div class="achievement">IT4IT Framework implementation experience</div>
+            </div>
+        </div>
+        
+        <div class="section" onclick="toggleSection(this)">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="icon">🏆</span>
+                    Key Achievements for Accenture Consideration
+                </h2>
+            </div>
+            <div class="section-content">
+                <div class="achievement"><strong>Global Scale Operations:</strong> Successfully managed transformations across 160+ countries with Accenture as partner</div>
+                <div class="achievement"><strong>Consulting Practice Development:</strong> Built multiple consulting practices from ground up, proving ability to scale professional services</div>
+                <div class="achievement"><strong>Technology Leadership:</strong> Founded AI practices and led enterprise technology modernizations (Cloud, Microsoft, SAP)</div>
+                <div class="achievement"><strong>Partner Ecosystem Building:</strong> Created partner-to-partner networks that drive mutual growth and capability expansion</div>
+                <div class="achievement"><strong>Change Management Excellence:</strong> Established change management offices and adoption frameworks that ensure transformation success</div>
+                <div class="achievement"><strong>Operational Efficiency:</strong> Consistently delivered process improvements and cost optimizations across multiple industries</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="floating-cta" onclick="openContact()">
+        📞 Let's Connect
+    </div>
+    
+    <script>
+        function toggleSection(element) {
+            // Close all other sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                if (section !== element) {
+                    section.classList.remove('active');
+                }
+            });
+            
+            // Toggle current section
+            element.classList.toggle('active');
+            
+            // Add some animation
+            if (element.classList.contains('active')) {
+                element.style.transform = 'scale(1.02)';
+                setTimeout(() => {
+                    element.style.transform = '';
+                }, 300);
+            }
+        }
+        
+        function openContact() {
+            window.open('mailto:erik-mitchell@comcast.net?subject=Fractional COO Opportunity at Accenture&body=Hi Erik,%0D%0A%0D%0AI reviewed your interactive resume and would like to discuss the fractional COO opportunity at Accenture.%0D%0A%0D%0ABest regards', '_blank');
+        }
+        
+        // Add some interactive animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('.section');
+            
+            // Stagger the initial animations
+            sections.forEach((section, index) => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(50px)';
+                
+                setTimeout(() => {
+                    section.style.transition = 'all 0.6s ease';
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+            
+            // Add hover effects to competency items
+            document.querySelectorAll('.competency-item').forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.background = 'rgba(255, 255, 255, 0.2)';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.background = 'rgba(255, 255, 255, 0.1)';
+                });
+            });
+            
+            // Add pulse effect to Accenture fit section
+            const accentureFit = document.querySelector('.accenture-fit');
+            setInterval(() => {
+                accentureFit.style.transform = 'scale(1.02)';
+                setTimeout(() => {
+                    accentureFit.style.transform = 'scale(1)';
+                }, 200);
+            }, 3000);
+        });
+        
+        // Add scroll-triggered animations
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.header');
+            const speed = scrolled * 0.5;
+            parallax.style.transform = `translateY(${speed}px)`;
+        });
+    </script>
+</body>
+</html>
